@@ -114,4 +114,11 @@ After Phase 7. CORS, token storage and live seat updates only make sense with a 
 | --- | --- |
 | 1 — How the web works | Done |
 | 2 — Java for backend work | Done (demos in `fundamentals/topic02`) |
-| 3 — Maven | Next |
+| 3 — Maven | Done (demos in `fundamentals/topic03`) |
+| 4 — A backend with no framework | Done (demos in `fundamentals/topic04`) |
+| 5 — Relational databases & SQL | Done (scripts in `fundamentals/topic05`) |
+| 6 — PostgreSQL, the traditional way | Skipped (Postgres 15 already installed natively; optional scripts in `fundamentals/topic06`) |
+| 7 — JDBC, properly | Deferred (revisit before Phase 5) |
+| 8 — Connection pooling | Deferred (revisit before Phase 5) |
+| 9 — IoC & Dependency Injection | Done (demos in `fundamentals/topic09`) |
+| 10 — Spring Boot internals | Next |
