@@ -121,4 +121,5 @@ After Phase 7. CORS, token storage and live seat updates only make sense with a 
 | 7 — JDBC, properly | Deferred (revisit before Phase 5) |
 | 8 — Connection pooling | Deferred (revisit before Phase 5) |
 | 9 — IoC & Dependency Injection | Done (demos in `fundamentals/topic09`) |
-| 10 — Spring Boot internals | Next |
+| 10 — Spring Boot internals | Done (app runs against local Postgres; password via `DB_PASSWORD`) |
+| 11 — Layered architecture | Next |
