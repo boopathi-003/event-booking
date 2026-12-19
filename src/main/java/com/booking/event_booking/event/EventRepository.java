@@ -10,4 +10,7 @@ public interface EventRepository {
     List<Event> findAll();
 
     Optional<Event> findById(long id);
+
+    // Stores a NEW event (its id is ignored) and returns it with the id the repository assigned.
+    Event add(Event event);
 }

@@ -123,4 +123,6 @@ After Phase 7. CORS, token storage and live seat updates only make sense with a 
 | 9 — IoC & Dependency Injection | Done (demos in `fundamentals/topic09`) |
 | 10 — Spring Boot internals | Done (app runs against local Postgres; password via `DB_PASSWORD`) |
 | 11 — Layered architecture | Done (`event` feature package: controller → service → repository) |
-| 12 — Spring MVC internals | Next |
+| 12 — Spring MVC internals | Done (`venue` feature added as the your-turn task) |
+| 13 — REST API design | Done (DTOs, `POST /events` → 201 + Location, `?city=` filter) |
+| 14 — Validation & error handling | Next |
