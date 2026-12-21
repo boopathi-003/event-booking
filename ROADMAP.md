@@ -108,6 +108,31 @@ After Phase 7. CORS, token storage and live seat updates only make sense with a 
 
 ---
 
+## Fast track (from 2026-12-21)
+
+Goal: the skills of a backend developer with ~2 years' experience, as fast as possible.
+Each session: one short idea → Claude builds it into the app → you run one command → one review question
+(sometimes "find the bug"). Interview questions for the topic come at the end of each session.
+
+| Session | Topics | What you'll be able to say in an interview |
+| --- | --- | --- |
+| 1 | 16 Spring JDBC (finish) | "JdbcTemplate removes JDBC boilerplate; RowMapper maps rows" |
+| 2 | 17–18 JPA, Hibernate, entities | "Entity vs DTO, Spring Data repositories, how Hibernate tracks changes" |
+| 3 | 19–20 N+1, indexes, Flyway | "How I find and fix slow queries; why migrations, not ddl-auto" |
+| 4 | 15 Testing | "Unit tests with Mockito, controller tests with @WebMvcTest" |
+| 5 | 21 Transactions | "How @Transactional works (proxies), rollback rules, self-invocation trap" |
+| 6 | 22–23 Race conditions & locking | "Two users, one seat: optimistic vs pessimistic locking" |
+| 7 | 24 Booking lifecycle | "Held → confirmed → cancelled, scheduled expiry" |
+| 8 | 25–26 Auth, Spring Security, JWT | "Filter chain, password hashing, JWT, roles, CORS" |
+| 9 | 27 Config & logging | "Profiles, secrets, structured logs" |
+| 10 | 28–29 Docker & Testcontainers | "Dockerfile, Compose, real-database tests" |
+| 11 | 30 CI/CD | "GitHub Actions: build, test, image on every push" |
+| 12 | 31–32 Observability & caching | "Health, metrics, tracing; Redis cache and invalidation" |
+| 13 | 33–34 Other services & Kafka | "Timeouts, retries, idempotency; async with Kafka" |
+| 14 | 35 Cloud deploy | "Live app with a managed database" |
+| 15 | 36–38 System design | "Monolith vs microservices, scaling, flash-sale design" |
+| UI | Angular | After session 8 (security), so login and CORS are real |
+
 ## Progress
 
 | Topic | Status |
@@ -118,11 +143,13 @@ After Phase 7. CORS, token storage and live seat updates only make sense with a 
 | 4 — A backend with no framework | Done (demos in `fundamentals/topic04`) |
 | 5 — Relational databases & SQL | Done (scripts in `fundamentals/topic05`) |
 | 6 — PostgreSQL, the traditional way | Skipped (Postgres 15 already installed natively; optional scripts in `fundamentals/topic06`) |
-| 7 — JDBC, properly | Deferred (revisit before Phase 5) |
-| 8 — Connection pooling | Deferred (revisit before Phase 5) |
+| 7 — JDBC, properly | Part 1 taught (connections, ResultSet, SQL injection; demo in `fundamentals/topic07`, not yet run); transactions deferred |
+| 8 — Connection pooling | Deferred (HikariCP is already used by the app) |
 | 9 — IoC & Dependency Injection | Done (demos in `fundamentals/topic09`) |
 | 10 — Spring Boot internals | Done (app runs against local Postgres; password via `DB_PASSWORD`) |
 | 11 — Layered architecture | Done (`event` feature package: controller → service → repository) |
 | 12 — Spring MVC internals | Done (`venue` feature added as the your-turn task) |
 | 13 — REST API design | Done (DTOs, `POST /events` → 201 + Location, `?city=` filter) |
-| 14 — Validation & error handling | Next |
+| 14 — Validation & error handling | Done (`@Valid` DTOs, `GlobalExceptionHandler` with problem+json, `POST /venues`) |
+| 15 — Testing basics | Deferred (come back after Phase 5 starts) |
+| 16 — Spring JDBC | Done (JdbcTemplate repositories on Postgres, Flyway V1/V2) |
