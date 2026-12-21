@@ -151,7 +151,7 @@ Each session: one short idea → Claude builds it into the app → you run one c
 | 12 — Spring MVC internals | Done (`venue` feature added as the your-turn task) |
 | 13 — REST API design | Done (DTOs, `POST /events` → 201 + Location, `?city=` filter) |
 | 14 — Validation & error handling | Done (`@Valid` DTOs, `GlobalExceptionHandler` with problem+json, `POST /venues`) |
-| 15 — Testing basics | Deferred (come back after Phase 5 starts) |
+| 15 — Testing basics | Done (Mockito unit tests for `EventService`, `@WebMvcTest` for `EventController`) |
 | 16 — Spring JDBC | Done (JdbcTemplate repositories on Postgres, Flyway V1/V2) |
 | 17–18 — ORM, entities & relationships | Done (Venue/Event entities, `@ManyToOne`, Spring Data repositories, response DTOs) |
 | 19–20 — N+1, indexes, migrations | Done (`join fetch` 5 → 1 query, Flyway V3 indexes, `ddl-auto=validate`) |
