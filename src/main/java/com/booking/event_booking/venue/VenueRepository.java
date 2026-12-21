@@ -1,15 +1,14 @@
 package com.booking.event_booking.venue;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.List;
-import java.util.Optional;
 
-// REPOSITORY layer: how venues are stored and found. An interface, so a database version can replace it later.
-public interface VenueRepository {
+// SPRING DATA JPA: we write only the interface. Spring generates the implementation at startup.
+// JpaRepository<Venue, Long> already gives us findAll, findById, save, deleteById, count...
+public interface VenueRepository extends JpaRepository<Venue, Long> {
 
-    List<Venue> findAll();
-
-    Optional<Venue> findById(long id);
-
-    // Stores a NEW venue (its id is ignored) and returns it with the id the repository assigned.
-    Venue add(Venue venue);
+    // A "derived query": Spring reads the METHOD NAME and writes the SQL:
+    //   select ... from venues order by name asc
+    List<Venue> findAllByOrderByNameAsc();
 }

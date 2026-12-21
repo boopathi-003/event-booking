@@ -44,7 +44,7 @@ public class EventController {
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()   // http://localhost:8080/events
                 .path("/{id}")                                             // + /{id}
-                .buildAndExpand(created.id())                              // + /5
+                .buildAndExpand(created.getId())                              // + /5
                 .toUri();
 
         return ResponseEntity.created(location)          // 201 Created + Location header
@@ -53,8 +53,8 @@ public class EventController {
 
     // Internal Event -> what the client sees
     private EventResponse toResponse(Event event) {
-        Venue venue = service.venueOf(event);
-        return new EventResponse(event.id(), event.name(), event.startsAt(), event.price(),
-                new EventResponse.VenueInfo(venue.id(), venue.name(), venue.city()));
+        Venue venue = event.getVenue();                  // Hibernate loads it (LAZY) the first time we touch it
+        return new EventResponse(event.getId(), event.getName(), event.getStartsAt(), event.getPrice(),
+                new EventResponse.VenueInfo(venue.getId(), venue.getName(), venue.getCity()));
     }
 }

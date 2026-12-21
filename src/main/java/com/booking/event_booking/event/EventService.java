@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
-import java.util.Comparator;
 import java.util.List;
 
 // SERVICE layer: the business rules. Knows nothing about HTTP or how data is stored.
@@ -29,10 +28,8 @@ public class EventService {
     // city is optional: null means "any city".
     public List<Event> upcomingEvents(String city) {
         LocalDateTime now = LocalDateTime.now(clock);
-        return repository.findAll().stream()
-                .filter(event -> event.startsAt().isAfter(now))
-                .filter(event -> city == null || venueOf(event).city().equalsIgnoreCase(city))
-                .sorted(Comparator.comparing(Event::startsAt))
+        return repository.findUpcomingWithVenue(now).stream()            // ONE query: events + venues, sorted
+                .filter(event -> city == null || event.getVenue().getCity().equalsIgnoreCase(city))
                 .toList();
     }
 
@@ -45,17 +42,13 @@ public class EventService {
     // Rule: an event must be at a venue that exists.
     // (Field rules like "name required" are checked earlier, by @Valid on CreateEventRequest.)
     public Event createEvent(CreateEventRequest request) {
+        Venue venue;
         try {
-            venueService.getVenue(request.venueId());
+            venue = venueService.getVenue(request.venueId());
         } catch (VenueNotFoundException e) {
             // The URL (/events) is fine; the BODY points to a missing venue -> 400, not 404
             throw new InvalidRequestException("Venue " + request.venueId() + " does not exist");
         }
-        Event event = new Event(0, request.venueId(), request.name(), request.startsAt(), request.price());
-        return repository.add(event);
-    }
-
-    public Venue venueOf(Event event) {
-        return venueService.getVenue(event.venueId());
+        return repository.save(new Event(venue, request.name(), request.startsAt(), request.price()));
     }
 }

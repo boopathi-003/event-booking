@@ -13,7 +13,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 import java.util.List;
 
-// CONTROLLER layer: HTTP in, HTTP out. Translate and delegate to the service.
+// CONTROLLER layer: HTTP in, HTTP out. Entities in the service, DTOs on the wire.
 @RestController
 @RequestMapping("/venues")
 public class VenueController {
@@ -25,24 +25,24 @@ public class VenueController {
     }
 
     @GetMapping                       // GET /venues
-    public List<Venue> list() {
-        return service.allVenues();
+    public List<VenueResponse> list() {
+        return service.allVenues().stream().map(VenueResponse::from).toList();
     }
 
     @GetMapping("/{id}")              // GET /venues/1
-    public Venue get(@PathVariable long id) {
-        return service.getVenue(id);
+    public VenueResponse get(@PathVariable long id) {
+        return VenueResponse.from(service.getVenue(id));
     }
 
     @PostMapping                      // POST /venues   with a JSON body
-    public ResponseEntity<Venue> create(@Valid @RequestBody CreateVenueRequest request) {
+    public ResponseEntity<VenueResponse> create(@Valid @RequestBody CreateVenueRequest request) {
         Venue created = service.createVenue(request);
 
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest()   // http://localhost:8080/venues
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(created.id())                              // -> /venues/5
+                .buildAndExpand(created.getId())
                 .toUri();
 
-        return ResponseEntity.created(location).body(created);            // 201 Created + Location
+        return ResponseEntity.created(location).body(VenueResponse.from(created));   // 201 Created + Location
     }
 }
