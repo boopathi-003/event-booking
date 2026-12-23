@@ -23,6 +23,85 @@ body {
   margin-inline: auto;
 }
 
+.panel {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.primary, .secondary {
+  display: inline-block;
+  padding: 12px 22px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 8px;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.primary {
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.secondary {
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #868b9e;
+}
+
+.error {
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: #9f1239;
+  background: #fff1f2;
+  border-radius: 8px;
+}
+
+.message {
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.skeleton {
+  height: 320px;
+  background: #e4e6ee;
+  border-radius: 12px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+
+/* Our own posters: a gradient per event, picked by event id */
+.poster {
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+}
+
+.poster-0 { background: radial-gradient(circle at 80% 15%, #ffb347, transparent 45%), linear-gradient(150deg, #7b1fa2, #c2185b); }
+.poster-1 { background: radial-gradient(circle at 75% 20%, #4dd0e1, transparent 45%), linear-gradient(150deg, #0d2b6b, #3949ab); }
+.poster-2 { background: radial-gradient(circle at 80% 20%, #ffd54f, transparent 40%), linear-gradient(150deg, #b71c1c, #e65100); }
+.poster-3 { background: radial-gradient(circle at 75% 15%, #f48fb1, transparent 45%), linear-gradient(150deg, #1a1a40, #6a1b9a); }
+.poster-4 { background: radial-gradient(circle at 80% 20%, #c5e1a5, transparent 40%), linear-gradient(150deg, #004d40, #00796b); }
+.poster-5 { background: radial-gradient(circle at 80% 15%, #90caf9, transparent 45%), linear-gradient(150deg, #263238, #455a64); }
+
 :focus-visible {
   outline: 3px solid #fb7185;
   outline-offset: 2px;

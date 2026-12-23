@@ -14,6 +14,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 // A JPA entity: one customer's tickets for one event.
@@ -94,6 +96,19 @@ public class Booking {
 
     public boolean belongsTo(long someUserId) {
         return userId != null && userId == someUserId;
+    }
+
+    // How long the customer still has to pay. null = nothing to wait for (paid, cancelled or expired).
+    public Long holdSecondsLeft(LocalDateTime now) {
+        if (status != BookingStatus.PENDING) {
+            return null;
+        }
+        return Math.max(0, Duration.between(now, expiresAt).toSeconds());
+    }
+
+    // The database keeps the price per ticket on the event; events can't change their price (yet).
+    public BigDecimal totalPrice() {
+        return event.getPrice().multiply(BigDecimal.valueOf(quantity));
     }
 
     private boolean isHoldOver(LocalDateTime now) {

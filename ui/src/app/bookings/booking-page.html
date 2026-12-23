@@ -1,0 +1,93 @@
+<div class="container wrap">
+  @if (booking(); as b) {
+    <article class="panel">
+      @switch (status()) {
+        @case ('PENDING') {
+          <div class="banner pending">
+            <div>
+              <h1>Your seats are held</h1>
+              <p>Confirm before the time runs out.</p>
+            </div>
+            <span class="time" role="timer" aria-label="Time left" [class.hurry]="secondsLeft() <= 60">{{
+              timeText()
+            }}</span>
+          </div>
+        }
+        @case ('CONFIRMED') {
+          <div class="banner confirmed">
+            <div>
+              <h1>You're going!</h1>
+              <p>Your booking is confirmed. Enjoy the show.</p>
+            </div>
+          </div>
+        }
+        @case ('CANCELLED') {
+          <div class="banner ended">
+            <div>
+              <h1>Booking cancelled</h1>
+              <p>Your seats are available to others again.</p>
+            </div>
+          </div>
+        }
+        @case ('EXPIRED') {
+          <div class="banner ended">
+            <div>
+              <h1>Time ran out</h1>
+              <p>The booking wasn't confirmed in time, so the seats are released.</p>
+            </div>
+          </div>
+        }
+      }
+
+      <div class="details">
+        @if (error()) {
+          <p class="error" role="alert">{{ error() }}</p>
+        }
+
+        <h2>{{ b.event.name }}</h2>
+        <p class="muted">{{ b.event.startsAt | date: 'EEE, d MMM y • h:mm a' }}</p>
+        <p class="muted">{{ b.event.venueName }}, {{ b.event.city }}</p>
+
+        <dl>
+          <div><dt>Booking number</dt><dd>#{{ b.id }}</dd></div>
+          <div><dt>Status</dt><dd>{{ labels[status()!] }}</dd></div>
+          <div><dt>Tickets</dt><dd>{{ b.quantity }}</dd></div>
+          <div class="total">
+            <dt>Total</dt><dd>{{ b.totalPrice | currency: 'INR' : 'symbol' : '1.0-2' }}</dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          @if (askCancel()) {
+            <p>Cancel this booking? You will lose your seats.</p>
+            <button type="button" class="primary" [disabled]="saving()" (click)="cancel(b.id)">Yes, cancel it</button>
+            <button type="button" class="secondary" [disabled]="saving()" (click)="askCancel.set(false)">Keep it</button>
+          } @else if (status() === 'PENDING') {
+            <button type="button" class="primary" [disabled]="saving()" (click)="confirm(b.id)">
+              {{ saving() ? 'Please wait…' : 'Confirm booking' }}
+            </button>
+            <button type="button" class="secondary" [disabled]="saving()" (click)="askCancel.set(true)">Cancel</button>
+          } @else if (status() === 'CONFIRMED') {
+            <a routerLink="/bookings" class="primary">My bookings</a>
+            <button type="button" class="secondary" (click)="askCancel.set(true)">Cancel booking</button>
+          } @else {
+            <a [routerLink]="['/events', b.event.id]" class="primary">Book again</a>
+            <a routerLink="/" class="secondary">All events</a>
+          }
+        </div>
+      </div>
+    </article>
+  } @else if (notFound()) {
+    <div class="message" role="alert">
+      <h1>We couldn't find this booking</h1>
+      <a routerLink="/bookings" class="primary">My bookings</a>
+    </div>
+  } @else if (resource.error()) {
+    <div class="message" role="alert">
+      <h1>We couldn't load your booking</h1>
+      <button type="button" class="primary" (click)="resource.reload()">Try again</button>
+    </div>
+  } @else {
+    <div class="skeleton" role="status" aria-label="Loading your booking"></div>
+  }
+</div>

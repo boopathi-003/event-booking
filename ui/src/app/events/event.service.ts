@@ -11,4 +11,9 @@ export class EventService {
   loadEvents(): HttpResourceRef<BookingEvent[]> {
     return httpResource<BookingEvent[]>(() => `${environment.apiUrl}/events`, { defaultValue: [] });
   }
+
+  // GET /events/3
+  loadEvent(id: () => string): HttpResourceRef<BookingEvent | undefined> {
+    return httpResource<BookingEvent>(() => `${environment.apiUrl}/events/${encodeURIComponent(id())}`);
+  }
 }

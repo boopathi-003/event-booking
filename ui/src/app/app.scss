@@ -48,6 +48,7 @@ nav {
   font-weight: 600;
   color: #fff;
   cursor: pointer;
+  text-decoration: none;
   background: none;
   border: 0;
 }
@@ -59,6 +60,10 @@ nav {
   text-decoration: none;
   background: var(--accent);
   border-radius: 8px;
+}
+
+@media (max-width: 560px) {
+  .email { display: none; }
 }
 
 main { flex: 1; }

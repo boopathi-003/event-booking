@@ -7,7 +7,7 @@
   }
   <div class="body">
     <p class="date">{{ event().startsAt | date: 'EEE, d MMM y • h:mm a' }}</p>
-    <h3>{{ event().name }}</h3>
+    <h3><a [routerLink]="['/events', event().id]">{{ event().name }}</a></h3>
     <p class="venue">{{ event().venue.name }}, {{ event().venue.city }}</p>
     <p class="price">{{ event().price | currency: 'INR' : 'symbol' : '1.0-2' }}</p>
   </div>

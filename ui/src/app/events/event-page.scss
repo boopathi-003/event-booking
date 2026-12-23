@@ -1,0 +1,101 @@
+.wrap {
+  max-width: 980px;
+  padding-block: 28px 56px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.poster {
+  min-height: 380px;
+  padding: 28px;
+  font-size: 2.4rem;
+  border-radius: 14px;
+}
+
+.details { padding: 28px; }
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.date, .muted { margin: 0; }
+
+.date {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.muted { color: var(--muted); }
+
+.small {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.error { margin-top: 16px; }
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.total { font-size: 1.2rem; }
+
+.stepper {
+  display: flex;
+  align-items: center;
+
+  button {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid #868b9e;
+    border-radius: 8px;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+  }
+
+  output {
+    width: 48px;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.book {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.sold-out {
+  margin: 24px 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  .poster { min-height: 180px; }
+}

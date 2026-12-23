@@ -1,0 +1,38 @@
+<div class="container wrap">
+  <h1>My bookings</h1>
+
+  @if (bookings.hasValue() && bookings.value().length > 0) {
+    <ul>
+      @for (b of bookings.value(); track b.id) {
+        <li>
+          <a [routerLink]="['/bookings', b.id]" class="panel row">
+            <span class="main">
+              <strong>{{ b.event.name }}</strong>
+              <span>{{ b.event.startsAt | date: 'EEE, d MMM y • h:mm a' }}</span>
+              <span>{{ b.event.venueName }}, {{ b.event.city }}</span>
+            </span>
+            <span class="side">
+              <span [class]="'status ' + statusOf(b).toLowerCase()">{{ labels[statusOf(b)] }}</span>
+              <span>
+                {{ b.quantity }} {{ b.quantity === 1 ? 'ticket' : 'tickets' }} ·
+                {{ b.totalPrice | currency: 'INR' : 'symbol' : '1.0-2' }}
+              </span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else if (bookings.isLoading()) {
+    <div class="skeleton" role="status" aria-label="Loading your bookings"></div>
+  } @else if (bookings.error()) {
+    <div class="message" role="alert">
+      <h2>We couldn't load your bookings</h2>
+      <button type="button" class="primary" (click)="bookings.reload()">Try again</button>
+    </div>
+  } @else {
+    <div class="message">
+      <h2>No bookings yet</h2>
+      <a routerLink="/" class="primary">Find an event</a>
+    </div>
+  }
+</div>

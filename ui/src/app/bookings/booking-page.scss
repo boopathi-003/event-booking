@@ -1,0 +1,81 @@
+.wrap {
+  max-width: 620px;
+  padding-block: 40px 56px;
+}
+
+.banner {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 28px;
+  color: #fff;
+
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  p { margin: 2px 0 0; }
+
+  &.pending { background: #1f2333; }
+  &.confirmed { background: #047857; }
+  &.ended { background: #4b5063; }
+}
+
+.time {
+  padding: 6px 14px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums; // every digit equally wide, so the clock doesn't wobble
+  background: rgb(255 255 255 / 12%);
+  border-radius: 10px;
+
+  &.hurry { background: var(--accent); }
+}
+
+.details {
+  padding: 24px 28px 28px;
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 1.3rem;
+  }
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+}
+
+dl {
+  padding-top: 8px;
+  margin: 18px 0 24px;
+  border-top: 1px dashed var(--border);
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+  }
+
+  dt { color: var(--muted); }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .total { font-size: 1.15rem; }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}

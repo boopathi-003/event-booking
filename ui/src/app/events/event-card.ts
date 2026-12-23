@@ -1,13 +1,14 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { BookingEvent } from './event.model';
 
 const FEW_SEATS = 20;
-const POSTER_COUNT = 6; // poster-0 ... poster-5 in event-card.scss
+const POSTER_COUNT = 6; // poster-0 ... poster-5 in styles.scss
 
 @Component({
   selector: 'app-event-card',
-  imports: [CurrencyPipe, DatePipe],
+  imports: [CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './event-card.html',
   styleUrl: './event-card.scss',
 })

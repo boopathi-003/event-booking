@@ -54,17 +54,6 @@
   gap: 22px;
 }
 
-.skeleton {
-  height: 320px;
-  background: #e4e6ee;
-  border-radius: 12px;
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% { opacity: 0.5; }
-}
-
 .message {
   padding: 48px 20px;
   text-align: center;

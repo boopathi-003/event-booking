@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { apiErrorMessage } from '../common/api-error';
 import { AuthService } from './auth.service';
 
 // One component for both /login and /register: they differ only in texts and rules.
@@ -42,7 +43,7 @@ export class AuthPage {
       next: () => this.router.navigateByUrl(this.returnUrl() ?? '/'),
       error: (response: HttpErrorResponse) => {
         this.saving.set(false);
-        this.error.set(messageFor(response));
+        this.error.set(apiErrorMessage(response));
       },
     });
   }
@@ -51,14 +52,4 @@ export class AuthPage {
   protected passwordTooShort(): boolean {
     return this.isRegister() && this.form.controls.password.value.length < 8;
   }
-}
-
-// GlobalExceptionHandler sends { title, detail, errors? }. Status 0 = no answer at all (server down or CORS).
-function messageFor(response: HttpErrorResponse): string {
-  if (response.status === 0 || response.status >= 500) {
-    return 'Something went wrong. Please try again in a moment.';
-  }
-  const [firstFieldError] = Object.entries(response.error?.errors ?? {});
-  if (firstFieldError) return `${firstFieldError[0]} ${firstFieldError[1]}`;
-  return response.error?.detail ?? 'Something went wrong. Please try again.';
 }

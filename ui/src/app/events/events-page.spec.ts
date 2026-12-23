@@ -1,5 +1,6 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { BookingEvent } from './event.model';
 import { EventsPage } from './events-page';
 
@@ -25,7 +26,7 @@ describe('EventsPage', () => {
   let http: HttpTestingController;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [EventsPage], providers: [provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ imports: [EventsPage], providers: [provideRouter([]), provideHttpClientTesting()] });
     fixture = TestBed.createComponent(EventsPage);
     page = fixture.nativeElement;
     http = TestBed.inject(HttpTestingController);

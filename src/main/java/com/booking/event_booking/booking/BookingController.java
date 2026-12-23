@@ -13,14 +13,19 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @RestController
 public class BookingController {
 
     private final BookingService service;
+    private final Clock clock;
 
-    public BookingController(BookingService service) {
+    public BookingController(BookingService service, Clock clock) {
         this.service = service;
+        this.clock = clock;
     }
 
     // Bookings belong to an event, so they are created under it (Topic 13 nesting)
@@ -35,22 +40,34 @@ public class BookingController {
                 .buildAndExpand(booking.getId())
                 .toUri();
 
-        return ResponseEntity.created(location).body(BookingResponse.from(booking));
+        return ResponseEntity.created(location).body(toResponse(booking));
     }
 
     // Actions on a booking. Not PUT {"status": ...}: the client asks for an action, the server decides the status.
     @PostMapping("/bookings/{id}/confirm")
     public BookingResponse confirm(@PathVariable long id, @AuthenticationPrincipal Jwt token) {
-        return BookingResponse.from(service.confirm(id, CurrentUser.from(token)));
+        return toResponse(service.confirm(id, CurrentUser.from(token)));
     }
 
     @PostMapping("/bookings/{id}/cancel")
     public BookingResponse cancel(@PathVariable long id, @AuthenticationPrincipal Jwt token) {
-        return BookingResponse.from(service.cancel(id, CurrentUser.from(token)));
+        return toResponse(service.cancel(id, CurrentUser.from(token)));
+    }
+
+    // "My bookings". There is no ?userId=... on purpose: the token already says who is asking.
+    @GetMapping("/bookings")
+    public List<BookingResponse> mine(@AuthenticationPrincipal Jwt token) {
+        return service.myBookings(CurrentUser.from(token)).stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @GetMapping("/bookings/{id}")
     public BookingResponse get(@PathVariable long id, @AuthenticationPrincipal Jwt token) {
-        return BookingResponse.from(service.getBooking(id, CurrentUser.from(token)));
+        return toResponse(service.getBooking(id, CurrentUser.from(token)));
+    }
+
+    private BookingResponse toResponse(Booking booking) {
+        return BookingResponse.from(booking, LocalDateTime.now(clock));
     }
 }

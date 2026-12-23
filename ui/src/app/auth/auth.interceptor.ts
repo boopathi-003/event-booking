@@ -14,17 +14,22 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const needsToken =
     request.url.startsWith(`${environment.apiUrl}/`) &&
     !request.url.startsWith(`${environment.apiUrl}/auth/`);
-  const token = needsToken ? auth.validToken() : null;
-  if (!token) {
+  if (!needsToken) {
     return next(request);
   }
 
-  return next(request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })).pipe(
+  const wasLoggedIn = auth.user() !== null; // ask first: validToken() forgets a token whose time is up
+  const token = auth.validToken();
+  const toSend = token ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : request;
+
+  return next(toSend).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
-        // The server refused our token: forget it and ask the user to log in again
+        // No token, or the server refused it: forget it and ask the user to log in
         auth.logout();
-        router.navigate(['/login'], { queryParams: { returnUrl: router.url, expired: true } });
+        router.navigate(['/login'], {
+          queryParams: { returnUrl: router.url, expired: wasLoggedIn || null },
+        });
       }
       return throwError(() => error);
     }),

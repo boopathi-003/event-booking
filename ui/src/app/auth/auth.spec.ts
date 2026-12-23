@@ -76,6 +76,16 @@ describe('login', () => {
     expect(navigate).toHaveBeenCalledWith(['/login'], { queryParams: { returnUrl: '/', expired: true } });
   });
 
+  it('goes to the login page when the token ran out before the request', async () => {
+    logIn(tokenExpiringIn(-1));
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+
+    TestBed.inject(HttpClient).get(`${API}/bookings`).subscribe({ error: () => {} });
+    http.expectOne(`${API}/bookings`).flush(null, { status: 401, statusText: 'Unauthorized' });
+
+    expect(navigate).toHaveBeenCalledWith(['/login'], { queryParams: { returnUrl: '/', expired: true } });
+  });
+
   async function submitForm(url: string, email: string, password: string) {
     const harness = await RouterTestingHarness.create(url);
     const page = harness.routeNativeElement!;

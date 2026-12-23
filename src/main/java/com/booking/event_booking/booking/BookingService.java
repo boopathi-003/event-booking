@@ -90,6 +90,12 @@ public class BookingService {
                 .orElseThrow(() -> new BookingNotFoundException(id));
     }
 
+    // Only your own, also for an admin. The id comes from the token, so nobody can ask for someone else's list.
+    @Transactional(readOnly = true)
+    public List<Booking> myBookings(CurrentUser user) {
+        return repository.findByUserWithEvent(user.id());
+    }
+
     // readOnly = a hint for reads: Hibernate skips checking the loaded objects for changes (faster).
     @Transactional(readOnly = true)
     public Booking getBooking(long id, CurrentUser user) {

@@ -1,0 +1,52 @@
+<div class="container wrap">
+  @if (event(); as e) {
+    <a routerLink="/" class="back">← All events</a>
+    <div class="layout">
+      <div [class]="'poster poster-' + (e.id % 6)" aria-hidden="true">{{ e.name }}</div>
+
+      <section class="panel details">
+        <h1>{{ e.name }}</h1>
+        <p class="date">{{ e.startsAt | date: 'EEE, d MMM y • h:mm a' }}</p>
+        <p class="muted">{{ e.venue.name }}, {{ e.venue.city }}</p>
+        <p class="muted">{{ e.seatsLeft === 1 ? '1 seat left' : e.seatsLeft + ' seats left' }}</p>
+
+        @if (error()) {
+          <p class="error" role="alert">{{ error() }}</p>
+        }
+
+        @if (e.seatsLeft === 0) {
+          <p class="sold-out">Sold out</p>
+        } @else {
+          <div class="line">
+            <span id="tickets-label">Tickets</span>
+            <div class="stepper" role="group" aria-labelledby="tickets-label">
+              <button type="button" aria-label="One ticket less" [disabled]="quantity() <= 1" (click)="quantity.set(quantity() - 1)">−</button>
+              <output>{{ quantity() }}</output>
+              <button type="button" aria-label="One ticket more" [disabled]="quantity() >= max()" (click)="quantity.set(quantity() + 1)">+</button>
+            </div>
+          </div>
+          <div class="line total">
+            <span>Total</span>
+            <strong>{{ e.price * quantity() | currency: 'INR' : 'symbol' : '1.0-2' }}</strong>
+          </div>
+          <button type="button" class="primary book" [disabled]="saving()" (click)="book(e.id)">
+            {{ saving() ? 'Holding your seats…' : 'Book tickets' }}
+          </button>
+          <p class="muted small">We hold your seats for a few minutes while you confirm.</p>
+        }
+      </section>
+    </div>
+  } @else if (notFound()) {
+    <div class="message" role="alert">
+      <h1>We couldn't find this event</h1>
+      <a routerLink="/" class="primary">All events</a>
+    </div>
+  } @else if (resource.error()) {
+    <div class="message" role="alert">
+      <h1>We couldn't load this event</h1>
+      <button type="button" class="primary" (click)="resource.reload()">Try again</button>
+    </div>
+  } @else {
+    <div class="skeleton" role="status" aria-label="Loading the event"></div>
+  }
+</div>

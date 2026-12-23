@@ -135,6 +135,17 @@ class BookingServiceTest {
         assertThat(service.cancel(7, ADMIN).getStatus()).isEqualTo(BookingStatus.CANCELLED);
     }
 
+    @Test
+    void holdSecondsLeft_countsDownToZero_andIsEmptyOncePaid() {
+        Booking booking = existingBooking(NOW.plusSeconds(90));
+
+        assertThat(booking.holdSecondsLeft(NOW)).isEqualTo(90);
+        assertThat(booking.holdSecondsLeft(NOW.plusHours(1))).isZero();      // never negative
+
+        service.confirm(7, ASHA);
+        assertThat(booking.holdSecondsLeft(NOW)).isNull();
+    }
+
     // A PENDING booking for 2 seats at Jazz Night, found by the repository as booking 7.
     private Booking existingBooking(LocalDateTime expiresAt) {
         Booking booking = new Booking(jazzNight, ASHA.id(), ASHA.email(), 2, expiresAt.minusMinutes(10), expiresAt);
