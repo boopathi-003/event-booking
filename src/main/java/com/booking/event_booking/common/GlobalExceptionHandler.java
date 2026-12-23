@@ -2,6 +2,7 @@ package com.booking.event_booking.common;
 
 import com.booking.event_booking.booking.BookingNotFoundException;
 import com.booking.event_booking.event.EventNotFoundException;
+import com.booking.event_booking.user.InvalidCredentialsException;
 import com.booking.event_booking.venue.VenueNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,6 +42,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail handleInvalidRequest(InvalidRequestException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
         problem.setTitle("Invalid request");
+        return problem;
+    }
+
+    // 401: the login failed. (A missing or bad token never gets here: the security filters answer first.)
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ProblemDetail handleInvalidCredentials(InvalidCredentialsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+        problem.setTitle("Login failed");
         return problem;
     }
 

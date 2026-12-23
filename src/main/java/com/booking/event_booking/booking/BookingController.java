@@ -1,7 +1,10 @@
 package com.booking.event_booking.booking;
 
+import com.booking.event_booking.user.CurrentUser;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,8 +26,9 @@ public class BookingController {
     // Bookings belong to an event, so they are created under it (Topic 13 nesting)
     @PostMapping("/events/{eventId}/bookings")
     public ResponseEntity<BookingResponse> book(@PathVariable long eventId,
-                                                @Valid @RequestBody CreateBookingRequest request) {
-        Booking booking = service.book(eventId, request);
+                                                @Valid @RequestBody CreateBookingRequest request,
+                                                @AuthenticationPrincipal Jwt token) {
+        Booking booking = service.book(eventId, request, CurrentUser.from(token));
 
         URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
                 .path("/bookings/{id}")
@@ -36,17 +40,17 @@ public class BookingController {
 
     // Actions on a booking. Not PUT {"status": ...}: the client asks for an action, the server decides the status.
     @PostMapping("/bookings/{id}/confirm")
-    public BookingResponse confirm(@PathVariable long id) {
-        return BookingResponse.from(service.confirm(id));
+    public BookingResponse confirm(@PathVariable long id, @AuthenticationPrincipal Jwt token) {
+        return BookingResponse.from(service.confirm(id, CurrentUser.from(token)));
     }
 
     @PostMapping("/bookings/{id}/cancel")
-    public BookingResponse cancel(@PathVariable long id) {
-        return BookingResponse.from(service.cancel(id));
+    public BookingResponse cancel(@PathVariable long id, @AuthenticationPrincipal Jwt token) {
+        return BookingResponse.from(service.cancel(id, CurrentUser.from(token)));
     }
 
     @GetMapping("/bookings/{id}")
-    public BookingResponse get(@PathVariable long id) {
-        return BookingResponse.from(service.getBooking(id));
+    public BookingResponse get(@PathVariable long id, @AuthenticationPrincipal Jwt token) {
+        return BookingResponse.from(service.getBooking(id, CurrentUser.from(token)));
     }
 }

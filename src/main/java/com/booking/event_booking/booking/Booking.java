@@ -31,6 +31,9 @@ public class Booking {
     @JoinColumn(name = "event_id")
     private Event event;
 
+    @Column(name = "user_id")
+    private Long userId;                         // the owner; null for bookings made before login existed
+
     @Column(name = "customer_email", nullable = false, length = 200)
     private String customerEmail;
 
@@ -51,8 +54,10 @@ public class Booking {
     }
 
     // Every new booking starts as PENDING: the seats are held until expiresAt.
-    public Booking(Event event, String customerEmail, int quantity, LocalDateTime createdAt, LocalDateTime expiresAt) {
+    public Booking(Event event, long userId, String customerEmail, int quantity,
+                   LocalDateTime createdAt, LocalDateTime expiresAt) {
         this.event = event;
+        this.userId = userId;
         this.customerEmail = customerEmail;
         this.quantity = quantity;
         this.createdAt = createdAt;
@@ -85,6 +90,10 @@ public class Booking {
         }
         status = BookingStatus.EXPIRED;
         return true;
+    }
+
+    public boolean belongsTo(long someUserId) {
+        return userId != null && userId == someUserId;
     }
 
     private boolean isHoldOver(LocalDateTime now) {

@@ -3,6 +3,8 @@ package com.booking.event_booking.booking;
 import com.booking.event_booking.common.ConflictException;
 import com.booking.event_booking.event.Event;
 import com.booking.event_booking.event.EventService;
+import com.booking.event_booking.user.CurrentUser;
+import com.booking.event_booking.user.Role;
 import com.booking.event_booking.venue.Venue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,6 +36,10 @@ class BookingServiceTest {
     static final LocalDateTime NOW = LocalDateTime.of(2026, 12, 1, 10, 0);
     static final Clock FIXED_CLOCK = Clock.fixed(NOW.toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
 
+    static final CurrentUser ASHA = new CurrentUser(1, "asha@example.com", Role.CUSTOMER);
+    static final CurrentUser RAVI = new CurrentUser(2, "ravi@example.com", Role.CUSTOMER);
+    static final CurrentUser ADMIN = new CurrentUser(9, "admin@example.com", Role.ADMIN);
+
     @Mock BookingRepository repository;
     @Mock EventService eventService;
 
@@ -52,24 +58,25 @@ class BookingServiceTest {
         when(eventService.reserveSeats(3, 2)).thenReturn(jazzNight);
         when(repository.save(any(Booking.class))).thenAnswer(call -> call.getArgument(0));
 
-        Booking booking = service.book(3, new CreateBookingRequest("asha@example.com", 2));
+        Booking booking = service.book(3, new CreateBookingRequest(2), ASHA);
 
         assertThat(booking.getStatus()).isEqualTo(BookingStatus.PENDING);
         assertThat(booking.getExpiresAt()).isEqualTo(NOW.plusMinutes(10));
+        assertThat(booking.belongsTo(ASHA.id())).isTrue();           // the owner comes from the token
     }
 
     @Test
     void confirm_inTime_confirms() {
         existingBooking(NOW.plusMinutes(1));
 
-        assertThat(service.confirm(7).getStatus()).isEqualTo(BookingStatus.CONFIRMED);
+        assertThat(service.confirm(7, ASHA).getStatus()).isEqualTo(BookingStatus.CONFIRMED);
     }
 
     @Test
     void confirm_afterTheHoldRanOut_isConflict() {
         Booking booking = existingBooking(NOW);                    // runs out exactly now = too late
 
-        assertThatThrownBy(() -> service.confirm(7)).isInstanceOf(ConflictException.class);
+        assertThatThrownBy(() -> service.confirm(7, ASHA)).isInstanceOf(ConflictException.class);
         assertThat(booking.getStatus()).isEqualTo(BookingStatus.PENDING);
     }
 
@@ -77,8 +84,8 @@ class BookingServiceTest {
     void cancel_givesTheSeatsBack_butOnlyOnce() {
         existingBooking(NOW.plusMinutes(1));
 
-        assertThat(service.cancel(7).getStatus()).isEqualTo(BookingStatus.CANCELLED);
-        assertThatThrownBy(() -> service.cancel(7)).isInstanceOf(ConflictException.class);
+        assertThat(service.cancel(7, ASHA).getStatus()).isEqualTo(BookingStatus.CANCELLED);
+        assertThatThrownBy(() -> service.cancel(7, ASHA)).isInstanceOf(ConflictException.class);
 
         verify(eventService).releaseSeats(3, 2);                   // verify = exactly once
     }
@@ -87,7 +94,7 @@ class BookingServiceTest {
     void cancel_worksForAConfirmedBookingToo() {
         existingBooking(NOW.plusMinutes(1)).confirm(NOW);
 
-        assertThat(service.cancel(7).getStatus()).isEqualTo(BookingStatus.CANCELLED);
+        assertThat(service.cancel(7, ASHA).getStatus()).isEqualTo(BookingStatus.CANCELLED);
         verify(eventService).releaseSeats(3, 2);
     }
 
@@ -110,9 +117,28 @@ class BookingServiceTest {
         verify(eventService, never()).releaseSeats(anyLong(), anyInt());
     }
 
+    @Test
+    void someoneElsesBooking_looksLikeItDoesNotExist() {
+        Booking booking = existingBooking(NOW.plusMinutes(1));
+
+        assertThatThrownBy(() -> service.cancel(7, RAVI)).isInstanceOf(BookingNotFoundException.class);
+        assertThatThrownBy(() -> service.confirm(7, RAVI)).isInstanceOf(BookingNotFoundException.class);
+
+        assertThat(booking.getStatus()).isEqualTo(BookingStatus.PENDING);
+        verify(eventService, never()).releaseSeats(anyLong(), anyInt());
+    }
+
+    @Test
+    void admin_mayCancelAnyBooking() {
+        existingBooking(NOW.plusMinutes(1));
+
+        assertThat(service.cancel(7, ADMIN).getStatus()).isEqualTo(BookingStatus.CANCELLED);
+    }
+
     // A PENDING booking for 2 seats at Jazz Night, found by the repository as booking 7.
     private Booking existingBooking(LocalDateTime expiresAt) {
-        Booking booking = new Booking(jazzNight, "asha@example.com", 2, expiresAt.minusMinutes(10), expiresAt);
+        Booking booking = new Booking(jazzNight, ASHA.id(), ASHA.email(), 2, expiresAt.minusMinutes(10), expiresAt);
+        ReflectionTestUtils.setField(booking, "id", 7L);
         when(repository.findByIdForUpdate(7L)).thenReturn(Optional.of(booking));
         return booking;
     }
