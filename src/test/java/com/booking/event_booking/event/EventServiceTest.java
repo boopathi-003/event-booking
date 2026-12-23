@@ -92,6 +92,27 @@ class EventServiceTest {
     }
 
     @Test
+    void reserveSeats_locksTheRow_andTakesTheSeats() {
+        when(repository.findByIdForUpdate(3L)).thenReturn(Optional.of(jazzNight));
+        when(repository.save(jazzNight)).thenReturn(jazzNight);
+
+        Event result = service.reserveSeats(3, 2);
+
+        assertThat(result.getSeatsLeft()).isEqualTo(98);
+    }
+
+    @Test
+    void reserveSeats_whenTooFewAreLeft_isInvalidRequest_andSavesNothing() {
+        when(repository.findByIdForUpdate(3L)).thenReturn(Optional.of(jazzNight));
+
+        assertThatThrownBy(() -> service.reserveSeats(3, 101))
+                .isInstanceOf(InvalidRequestException.class)
+                .hasMessage("Only 100 seats left for Jazz Night");
+
+        verify(repository, never()).save(any());
+    }
+
+    @Test
     void createEvent_savesTheEventAtItsVenue() {
         when(venueService.getVenue(3)).thenReturn(blueFrog);
         when(repository.save(any(Event.class))).thenAnswer(call -> call.getArgument(0));   // "save" returns what it got

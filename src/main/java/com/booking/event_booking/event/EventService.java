@@ -5,6 +5,7 @@ import com.booking.event_booking.venue.Venue;
 import com.booking.event_booking.venue.VenueNotFoundException;
 import com.booking.event_booking.venue.VenueService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
@@ -40,8 +41,12 @@ public class EventService {
     }
 
     // Take seats from an event and save the new count. (Used by the booking feature.)
+    // Read, check and update must not overlap with another booking, so we LOCK the event's row first.
+    // The lock lives as long as the transaction: when called from book(), until the booking is saved too.
+    @Transactional
     public Event reserveSeats(long eventId, int quantity) {
-        Event event = getEvent(eventId);
+        Event event = repository.findByIdForUpdate(eventId)
+                .orElseThrow(() -> new EventNotFoundException(eventId));
         event.reserveSeats(quantity);
         return repository.save(event);                   // UPDATE events SET seats_left = ...
     }

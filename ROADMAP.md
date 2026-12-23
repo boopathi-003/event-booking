@@ -156,3 +156,4 @@ Each session: one short idea → Claude builds it into the app → you run one c
 | 17–18 — ORM, entities & relationships | Done (Venue/Event entities, `@ManyToOne`, Spring Data repositories, response DTOs) |
 | 19–20 — N+1, indexes, migrations | Done (`join fetch` 5 → 1 query, Flyway V3 indexes, `ddl-auto=validate`) |
 | 21 — Transactions | Done (booking feature, Flyway V4, `@Transactional` on `book()`: ghost seats demo 87 → 98) |
+| 22–23 — Race conditions & locking | Done (last-seat race demo, pessimistic lock via `findByIdForUpdate`) |
