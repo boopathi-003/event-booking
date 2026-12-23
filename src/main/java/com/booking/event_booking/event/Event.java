@@ -69,4 +69,12 @@ public class Event {
         }
         seatsLeft -= quantity;
     }
+
+    // Give seats back (a booking was cancelled or expired). More seats than the event has = a bug in our code.
+    public void releaseSeats(int quantity) {
+        if (seatsLeft + quantity > capacity) {
+            throw new IllegalStateException("Releasing " + quantity + " seats would exceed the capacity of event " + id);
+        }
+        seatsLeft += quantity;
+    }
 }

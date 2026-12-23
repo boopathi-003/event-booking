@@ -34,6 +34,17 @@ public class BookingController {
         return ResponseEntity.created(location).body(BookingResponse.from(booking));
     }
 
+    // Actions on a booking. Not PUT {"status": ...}: the client asks for an action, the server decides the status.
+    @PostMapping("/bookings/{id}/confirm")
+    public BookingResponse confirm(@PathVariable long id) {
+        return BookingResponse.from(service.confirm(id));
+    }
+
+    @PostMapping("/bookings/{id}/cancel")
+    public BookingResponse cancel(@PathVariable long id) {
+        return BookingResponse.from(service.cancel(id));
+    }
+
     @GetMapping("/bookings/{id}")
     public BookingResponse get(@PathVariable long id) {
         return BookingResponse.from(service.getBooking(id));

@@ -51,6 +51,15 @@ public class EventService {
         return repository.save(event);                   // UPDATE events SET seats_left = ...
     }
 
+    // The opposite: give seats back when a booking is cancelled or expires. Same lock, same reason.
+    @Transactional
+    public void releaseSeats(long eventId, int quantity) {
+        Event event = repository.findByIdForUpdate(eventId)
+                .orElseThrow(() -> new EventNotFoundException(eventId));
+        event.releaseSeats(quantity);
+        repository.save(event);
+    }
+
     // Rule: an event must be at a venue that exists.
     // (Field rules like "name required" are checked earlier, by @Valid on CreateEventRequest.)
     public Event createEvent(CreateEventRequest request) {
