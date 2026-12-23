@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: box-shadow 0.2s, transform 0.2s;
+
+  &:hover {
+    box-shadow: 0 10px 28px rgb(20 24 40 / 14%);
+    transform: translateY(-3px);
+  }
+}
+
+.poster {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 3;
+  padding: 18px;
+  color: #fff;
+}
+
+.poster-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+}
+
+.poster-0 { background: radial-gradient(circle at 80% 15%, #ffb347, transparent 45%), linear-gradient(150deg, #7b1fa2, #c2185b); }
+.poster-1 { background: radial-gradient(circle at 75% 20%, #4dd0e1, transparent 45%), linear-gradient(150deg, #0d2b6b, #3949ab); }
+.poster-2 { background: radial-gradient(circle at 80% 20%, #ffd54f, transparent 40%), linear-gradient(150deg, #b71c1c, #e65100); }
+.poster-3 { background: radial-gradient(circle at 75% 15%, #f48fb1, transparent 45%), linear-gradient(150deg, #1a1a40, #6a1b9a); }
+.poster-4 { background: radial-gradient(circle at 80% 20%, #c5e1a5, transparent 40%), linear-gradient(150deg, #004d40, #00796b); }
+.poster-5 { background: radial-gradient(circle at 80% 15%, #90caf9, transparent 45%), linear-gradient(150deg, #263238, #455a64); }
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 6px;
+}
+
+.sold-out {
+  .poster { filter: grayscale(0.9); }
+  .badge { background: #4b5063; }
+}
+
+.body {
+  padding: 14px 16px 16px;
+}
+
+p, h3 {
+  margin: 0;
+}
+
+.date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+h3 {
+  margin: 4px 0 2px;
+  font-size: 1.05rem;
+}
+
+.venue {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.price {
+  margin-top: 10px;
+  font-weight: 700;
+}

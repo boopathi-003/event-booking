@@ -1,0 +1,57 @@
+<section class="hero">
+  <div class="container">
+    <h1>Your next great night out starts here</h1>
+    <p>Concerts, comedy and more. Find an event near you.</p>
+    <div class="search">
+      <input
+        #searchBox
+        type="search"
+        aria-label="Search events or venues"
+        placeholder="Search for events or venues"
+        [value]="search()"
+        (input)="search.set(searchBox.value)"
+      />
+      <select #cityBox aria-label="City" [value]="city()" (change)="city.set(cityBox.value)">
+        <option value="" [selected]="city() === ''">All cities</option>
+        @for (name of cities(); track name) {
+          <option [value]="name" [selected]="city() === name">{{ name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="container list">
+  <h2>{{ city() ? 'Events in ' + city() : 'Upcoming events' }}</h2>
+
+  @if (events.isLoading()) {
+    <div class="grid" role="status" aria-label="Loading events">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <div class="skeleton"></div>
+      }
+    </div>
+  } @else if (events.error()) {
+    <div class="message" role="alert">
+      <h3>We couldn't load the events</h3>
+      <p>Please check your connection and try again.</p>
+      <button type="button" (click)="events.reload()">Try again</button>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (event of visibleEvents(); track event.id) {
+        <app-event-card [event]="event" />
+      }
+    </div>
+    @if (visibleEvents().length === 0) {
+      <div class="message" role="status">
+        <h3>No events found</h3>
+        @if (search() || city()) {
+          <p>Try another search or city.</p>
+          <button type="button" (click)="clearFilters()">Show all events</button>
+        } @else {
+          <p>New events are added often. Please check back soon.</p>
+        }
+      </div>
+    }
+  }
+</section>

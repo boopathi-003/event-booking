@@ -1,0 +1,33 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+header {
+  background: #161925;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+
+  span { color: #fb5a7d; }
+}
+
+main { flex: 1; }
+
+footer {
+  padding: 22px 0;
+  font-size: 0.85rem;
+  color: #b6bacb;
+  background: #161925;
+}
