@@ -55,6 +55,7 @@ public class EventController {
     private EventResponse toResponse(Event event) {
         Venue venue = event.getVenue();                  // Hibernate loads it (LAZY) the first time we touch it
         return new EventResponse(event.getId(), event.getName(), event.getStartsAt(), event.getPrice(),
+                event.getSeatsLeft(),
                 new EventResponse.VenueInfo(venue.getId(), venue.getName(), venue.getCity()));
     }
 }

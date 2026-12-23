@@ -39,6 +39,13 @@ public class EventService {
                 .orElseThrow(() -> new EventNotFoundException(id));
     }
 
+    // Take seats from an event and save the new count. (Used by the booking feature.)
+    public Event reserveSeats(long eventId, int quantity) {
+        Event event = getEvent(eventId);
+        event.reserveSeats(quantity);
+        return repository.save(event);                   // UPDATE events SET seats_left = ...
+    }
+
     // Rule: an event must be at a venue that exists.
     // (Field rules like "name required" are checked earlier, by @Valid on CreateEventRequest.)
     public Event createEvent(CreateEventRequest request) {

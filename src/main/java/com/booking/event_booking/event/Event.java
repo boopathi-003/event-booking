@@ -1,5 +1,6 @@
 package com.booking.event_booking.event;
 
+import com.booking.event_booking.common.InvalidRequestException;
 import com.booking.event_booking.venue.Venue;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -37,6 +38,12 @@ public class Event {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
+    @Column(nullable = false)
+    private int capacity = 100;                            // every new event has 100 seats (for now)
+
+    @Column(name = "seats_left", nullable = false)
+    private int seatsLeft = 100;
+
     protected Event() {                                    // for Hibernate only
     }
 
@@ -52,4 +59,14 @@ public class Event {
     public String getName() { return name; }
     public LocalDateTime getStartsAt() { return startsAt; }
     public BigDecimal getPrice() { return price; }
+    public int getCapacity() { return capacity; }
+    public int getSeatsLeft() { return seatsLeft; }
+
+    // Business rule lives WITH the data it protects: you can't take more seats than are left.
+    public void reserveSeats(int quantity) {
+        if (quantity > seatsLeft) {
+            throw new InvalidRequestException("Only " + seatsLeft + " seats left for " + name);
+        }
+        seatsLeft -= quantity;
+    }
 }

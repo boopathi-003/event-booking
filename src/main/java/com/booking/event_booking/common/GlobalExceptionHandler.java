@@ -1,5 +1,6 @@
 package com.booking.event_booking.common;
 
+import com.booking.event_booking.booking.BookingNotFoundException;
 import com.booking.event_booking.event.EventNotFoundException;
 import com.booking.event_booking.venue.VenueNotFoundException;
 import org.slf4j.Logger;
@@ -28,7 +29,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     // 404: the thing in the URL doesn't exist
-    @ExceptionHandler({EventNotFoundException.class, VenueNotFoundException.class})
+    @ExceptionHandler({EventNotFoundException.class, VenueNotFoundException.class, BookingNotFoundException.class})
     ProblemDetail handleNotFound(RuntimeException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problem.setTitle("Not found");

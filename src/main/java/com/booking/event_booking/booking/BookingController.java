@@ -1,0 +1,41 @@
+package com.booking.event_booking.booking;
+
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
+
+@RestController
+public class BookingController {
+
+    private final BookingService service;
+
+    public BookingController(BookingService service) {
+        this.service = service;
+    }
+
+    // Bookings belong to an event, so they are created under it (Topic 13 nesting)
+    @PostMapping("/events/{eventId}/bookings")
+    public ResponseEntity<BookingResponse> book(@PathVariable long eventId,
+                                                @Valid @RequestBody CreateBookingRequest request) {
+        Booking booking = service.book(eventId, request);
+
+        URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/bookings/{id}")
+                .buildAndExpand(booking.getId())
+                .toUri();
+
+        return ResponseEntity.created(location).body(BookingResponse.from(booking));
+    }
+
+    @GetMapping("/bookings/{id}")
+    public BookingResponse get(@PathVariable long id) {
+        return BookingResponse.from(service.getBooking(id));
+    }
+}
