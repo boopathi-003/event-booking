@@ -9,7 +9,7 @@ import { EventService } from './event.service';
   styleUrl: './events-page.scss',
 })
 export class EventsPage {
-  protected readonly events = inject(EventService).events;
+  protected readonly events = inject(EventService).loadEvents();
   protected readonly search = signal('');
   protected readonly city = signal(''); // '' = all cities
 

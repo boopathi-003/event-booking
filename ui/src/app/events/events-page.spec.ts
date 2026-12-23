@@ -68,6 +68,19 @@ describe('EventsPage', () => {
     expect(city.value).toBe('');
   });
 
+  it('loads the events again on the next visit, even after an error', async () => {
+    request().error(new ProgressEvent('error'));
+    await fixture.whenStable();
+    fixture.destroy();
+
+    fixture = TestBed.createComponent(EventsPage);
+    page = fixture.nativeElement;
+    fixture.detectChanges();
+    request().flush([JAZZ]);
+    await fixture.whenStable();
+    expect(names()).toEqual(['Jazz Night']);
+  });
+
   it('shows an error with a retry when the API is down', async () => {
     request().error(new ProgressEvent('error'));
     await fixture.whenStable();

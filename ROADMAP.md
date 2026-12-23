@@ -159,4 +159,4 @@ Each session: one short idea → Claude builds it into the app → you run one c
 | 22–23 — Race conditions & locking | Done (last-seat race demo, pessimistic lock via `findByIdForUpdate`) |
 | 24 — Booking lifecycle | Done (PENDING/CONFIRMED/CANCELLED/EXPIRED, Flyway V5, confirm and cancel endpoints, `@Scheduled` expiry job) |
 | 25–26 — Auth, Spring Security & JWT | Done (register/login, BCrypt, HS256 JWT via `JWT_SECRET`, CUSTOMER/ADMIN roles, booking owners, CORS, Flyway V6) |
-| UI — Angular | In progress (`ui/` folder, port 4300: events page with search and city filter, CORS) |
+| UI — Angular | In progress (`ui/` folder, port 4300: events page with search and city filter, CORS, login/register, JWT interceptor) |

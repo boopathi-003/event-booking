@@ -11,6 +11,8 @@ header {
 .bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   height: 64px;
 }
 
@@ -21,6 +23,42 @@ header {
   text-decoration: none;
 
   span { color: #fb5a7d; }
+}
+
+nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+  color: #fff;
+}
+
+.email {
+  overflow: hidden;
+  font-size: 0.9rem;
+  color: #d5d8e4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link {
+  flex: none;
+  padding: 8px 4px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.login {
+  padding: 8px 18px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--accent);
+  border-radius: 8px;
 }
 
 main { flex: 1; }
