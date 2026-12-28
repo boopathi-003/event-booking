@@ -17,6 +17,7 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -85,6 +86,21 @@ class EventControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(header().string("Location", "http://localhost/events/5"))
                 .andExpect(jsonPath("$.id").value(5));
+    }
+
+    @Test
+    void ourOwnBug_is500_withTheRequestId_butWithoutInternalDetails() throws Exception {
+        when(service.getEvent(3)).thenThrow(new IllegalStateException("secret internal detail"));
+
+        var response = mvc.perform(get("/events/3"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.detail").value("Something went wrong on our side"))
+                .andReturn().getResponse();
+
+        assertThat(response.getHeader("X-Request-Id")).hasSize(8);
+        assertThat(response.getContentAsString())
+                .contains("\"requestId\":\"" + response.getHeader("X-Request-Id") + "\"")
+                .doesNotContain("secret internal detail");
     }
 
     @Test

@@ -2,6 +2,8 @@ package com.booking.event_booking.user;
 
 import com.booking.event_booking.common.ConflictException;
 import com.booking.event_booking.common.InvalidRequestException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -15,6 +17,7 @@ import java.util.Optional;
 @Service
 public class AuthService {
 
+    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
     private static final int BCRYPT_MAX_BYTES = 72;
 
     private final UserRepository repository;
@@ -55,6 +58,8 @@ public class AuthService {
         boolean passwordMatches = passwordEncoder.matches(request.password(), hash);
 
         if (user.isEmpty() || !passwordMatches) {
+            // WARN: harmless once, but hundreds in a row mean someone is guessing passwords. No email, no password.
+            log.warn("Login failed ({})", user.isEmpty() ? "unknown email" : "wrong password for user " + user.get().getId());
             throw new InvalidCredentialsException();
         }
         return tokenService.createToken(user.get());

@@ -1,11 +1,13 @@
 package com.booking.event_booking.common;
 
 import com.booking.event_booking.booking.BookingNotFoundException;
+import com.booking.event_booking.config.RequestLogFilter;
 import com.booking.event_booking.event.EventNotFoundException;
 import com.booking.event_booking.user.InvalidCredentialsException;
 import com.booking.event_booking.venue.VenueNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -86,6 +88,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR,
                 "Something went wrong on our side");
         problem.setTitle("Internal error");
+        // The customer can give this id to support, and we find the exact error in the log
+        problem.setProperty(RequestLogFilter.REQUEST_ID, MDC.get(RequestLogFilter.REQUEST_ID));
         return problem;
     }
 }

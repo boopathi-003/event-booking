@@ -3,6 +3,8 @@ package com.booking.event_booking.booking;
 import com.booking.event_booking.event.Event;
 import com.booking.event_booking.event.EventService;
 import com.booking.event_booking.user.CurrentUser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +19,8 @@ import java.util.List;
 //   2. record who took them               (INSERT INTO bookings ...)
 @Service
 public class BookingService {
+
+    private static final Logger log = LoggerFactory.getLogger(BookingService.class);
 
     private final BookingRepository repository;
     private final EventService eventService;
@@ -40,7 +44,9 @@ public class BookingService {
         LocalDateTime now = LocalDateTime.now(clock);
         Booking booking = new Booking(event, user.id(), user.email(), request.quantity(),
                 now, now.plus(holdDuration));                                        // PENDING, held for 10 minutes
-        return repository.save(booking);                                             // step 2: INSERT
+        booking = repository.save(booking);                                          // step 2: INSERT
+        log.info("Booking {} created: event {}, {} seats, user {}", booking.getId(), eventId, request.quantity(), user.id());
+        return booking;
     }
 
     // The customer paid. (A real app would call this when the payment provider says "success".)
@@ -48,6 +54,7 @@ public class BookingService {
     public Booking confirm(long id, CurrentUser user) {
         Booking booking = checkAccess(lockBooking(id), user);
         booking.confirm(LocalDateTime.now(clock));
+        log.info("Booking {} confirmed", id);
         return booking;              // no save() needed: Hibernate sees the change and UPDATEs at commit ("dirty checking")
     }
 
@@ -57,6 +64,7 @@ public class BookingService {
         Booking booking = checkAccess(lockBooking(id), user);
         booking.cancel();
         eventService.releaseSeats(booking.getEvent().getId(), booking.getQuantity());
+        log.info("Booking {} cancelled by user {}", id, user.id());
         return booking;
     }
 
