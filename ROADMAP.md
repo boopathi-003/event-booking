@@ -160,4 +160,5 @@ Each session: one short idea → Claude builds it into the app → you run one c
 | 24 — Booking lifecycle | Done (PENDING/CONFIRMED/CANCELLED/EXPIRED, Flyway V5, confirm and cancel endpoints, `@Scheduled` expiry job) |
 | 25–26 — Auth, Spring Security & JWT | Done (register/login, BCrypt, HS256 JWT via `JWT_SECRET`, CUSTOMER/ADMIN roles, booking owners, CORS, Flyway V6) |
 | 27 — Configuration & logging | Done (`dev` and `prod` profiles, request ids with MDC, log levels, JSON logs in prod) |
+| 28–29 — Docker & Testcontainers | Done (multi-stage Dockerfile, Compose with health check and `.env`, last-seat test on a real Postgres) |
 | UI — Angular | In progress (`ui/` folder, port 4300: events page with search and city filter, CORS, login/register, JWT interceptor, booking with countdown, my bookings) |
