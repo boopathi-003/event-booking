@@ -38,3 +38,6 @@ Thumbs.db
 
 ### Log files ###
 /logs/
+
+### Secrets for Docker Compose ###
+.env

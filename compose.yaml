@@ -1,0 +1,37 @@
+# The whole backend with one command:  docker compose up -d
+# The secrets come from a file named .env next to this one (copy .env.example). It never goes into Git.
+name: event-booking
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: booking
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Create a .env file first, see .env.example}
+    ports:
+      - "127.0.0.1:5433:5432"        # only this computer may connect, e.g. with pgAdmin
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:                     # "started" is not "ready": ask Postgres itself
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "postgres", "-d", "booking"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .                         # uses our Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy   # wait until the check above succeeds
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/booking      # "db" = the service name above
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Create a .env file first, see .env.example}
+      CORS_ALLOWED_ORIGINS: http://localhost:4300
+    ports:
+      - "9000:8080"
+
+volumes:
+  db-data:

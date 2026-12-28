@@ -1,0 +1,6 @@
+# Only what the build needs goes to the Docker engine: faster, and no secrets or junk inside the image
+*
+!pom.xml
+!mvnw
+!.mvn
+!src
