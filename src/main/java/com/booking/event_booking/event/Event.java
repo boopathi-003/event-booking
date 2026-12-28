@@ -69,7 +69,7 @@ public class Event {
         if (!now.isBefore(startsAt)) {
             throw new ConflictException("Booking is closed: " + name + " has already started");
         }
-        if (quantity > seatsLeft) {
+        if (quantity >= seatsLeft) {
             throw new InvalidRequestException("Only " + seatsLeft + " seats left for " + name);
         }
         seatsLeft -= quantity;
