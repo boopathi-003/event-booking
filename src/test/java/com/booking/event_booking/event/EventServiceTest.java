@@ -1,5 +1,6 @@
 package com.booking.event_booking.event;
 
+import com.booking.event_booking.common.ConflictException;
 import com.booking.event_booking.common.InvalidRequestException;
 import com.booking.event_booking.venue.Venue;
 import com.booking.event_booking.venue.VenueNotFoundException;
@@ -109,6 +110,19 @@ class EventServiceTest {
                 .isInstanceOf(InvalidRequestException.class)
                 .hasMessage("Only 100 seats left for Jazz Night");
 
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void reserveSeats_whenTheEventHasStarted_isConflict_andSavesNothing() {
+        Event startingNow = new Event(blueFrog, "Late Show", NOW, new BigDecimal("500"));   // exactly now = too late
+        when(repository.findByIdForUpdate(4L)).thenReturn(Optional.of(startingNow));
+
+        assertThatThrownBy(() -> service.reserveSeats(4, 1))
+                .isInstanceOf(ConflictException.class)
+                .hasMessage("Booking is closed: Late Show has already started");
+
+        assertThat(startingNow.getSeatsLeft()).isEqualTo(100);
         verify(repository, never()).save(any());
     }
 

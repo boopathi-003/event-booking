@@ -47,7 +47,7 @@ public class EventService {
     public Event reserveSeats(long eventId, int quantity) {
         Event event = repository.findByIdForUpdate(eventId)
                 .orElseThrow(() -> new EventNotFoundException(eventId));
-        event.reserveSeats(quantity);
+        event.reserveSeats(quantity, LocalDateTime.now(clock));
         return repository.save(event);                   // UPDATE events SET seats_left = ...
     }
 

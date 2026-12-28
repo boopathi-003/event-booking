@@ -1,5 +1,6 @@
 package com.booking.event_booking.event;
 
+import com.booking.event_booking.common.ConflictException;
 import com.booking.event_booking.common.InvalidRequestException;
 import com.booking.event_booking.venue.Venue;
 import jakarta.persistence.Column;
@@ -62,8 +63,12 @@ public class Event {
     public int getCapacity() { return capacity; }
     public int getSeatsLeft() { return seatsLeft; }
 
-    // Business rule lives WITH the data it protects: you can't take more seats than are left.
-    public void reserveSeats(int quantity) {
+    // Business rules live WITH the data they protect: you can't book an event that has started,
+    // and you can't take more seats than are left.
+    public void reserveSeats(int quantity, LocalDateTime now) {
+        if (!now.isBefore(startsAt)) {
+            throw new ConflictException("Booking is closed: " + name + " has already started");
+        }
         if (quantity > seatsLeft) {
             throw new InvalidRequestException("Only " + seatsLeft + " seats left for " + name);
         }
