@@ -15,19 +15,18 @@ jobs:
 
       - run: ./mvnw test
 
+  ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v7
 
-        ui:
-          runs-on: ubuntu-latest
-          defaults:
-            run:
-              working-directory: ui
-          steps:
-            - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
-            - uses: actions/setup-node@v7
-              with:
-                node-version: 24
-
-            - run: npm ci
-            - run: npm test -- --watch=false
-            - run: npm run build
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run build
